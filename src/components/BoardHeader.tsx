@@ -60,10 +60,11 @@ export const BoardHeader = ({
             }}
             onBlur={editBoardNameSubmit}
             autoFocus
+            onFocus={(event) => event.currentTarget.select()}
           />
         ) : (
           <BoardTitle>
-            <BoardTitleButton onClick={toggleShow}>
+            <BoardTitleButton type="button" onClick={toggleShow}>
               <span>{boardName}</span>
             </BoardTitleButton>
           </BoardTitle>
