@@ -91,6 +91,7 @@ export const BoardHeader = ({
             ></path>
           </svg>
         </BoardActionButton>
+        {isActionMenuShow && <BoardActionMenu />}
       </BoardActionArea>
     </BoardHandle>
   );

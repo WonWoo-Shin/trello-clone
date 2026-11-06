@@ -1,5 +1,12 @@
-import { BoardActionMenuContainer } from "../style/style";
+import { createPortal } from "react-dom";
+import { BoardActionMenuSection } from "../style/style";
 
 export const BoardActionMenu = () => {
-  return <BoardActionMenuContainer></BoardActionMenuContainer>;
+  const rootPortal = document.getElementById("root-portal");
+  if (!rootPortal) return null;
+
+  return createPortal(
+    <BoardActionMenuSection></BoardActionMenuSection>,
+    rootPortal,
+  );
 };

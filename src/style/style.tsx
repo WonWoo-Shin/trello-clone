@@ -163,6 +163,8 @@ export const CardCount = styled.div`
   line-height: 20px;
 `;
 
+export const BoardActionMenuSection = styled.section``;
+
 export const BoardActionArea = styled.div`
   position: relative;
 `;
