@@ -163,7 +163,11 @@ export const CardCount = styled.div`
   line-height: 20px;
 `;
 
-export const BoardSideButton = styled.button`
+export const BoardActionArea = styled.div`
+  position: relative;
+`;
+
+export const BoardActionButton = styled.button`
   position: relative;
   display: flex;
   justify-content: center;
@@ -183,6 +187,13 @@ export const BoardSideButton = styled.button`
       display: block;
     }
   }
+`;
+
+export const BoardActionMenuContainer = styled.div`
+  width: 304px;
+  height: 300px;
+  background-color: #ffffff;
+  border-radius: 8px;
 `;
 
 export const ButtonTag = styled.div`

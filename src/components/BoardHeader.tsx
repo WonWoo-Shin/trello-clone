@@ -7,10 +7,12 @@ import {
   BoardTextarea,
   BoardTitle,
   CardCount,
-  BoardSideButton,
   BoardTitleButton,
+  BoardActionButton,
+  BoardActionArea,
 } from "../style/style";
 import { BoardId, BoardName } from "../type";
+import { BoardActionMenu } from "./BoardActionMenu";
 
 interface IBoardTitleProps {
   boardId: BoardId;
@@ -46,6 +48,8 @@ export const BoardHeader = ({
     editBoardName(boardId, text);
   };
 
+  const [isActionMenuShow, setIsActionMenuShow] = useState(false);
+
   return (
     <BoardHandle ref={boardHandle}>
       <BoardTitleArea>
@@ -73,19 +77,21 @@ export const BoardHeader = ({
       <CardCount>
         <span>{cardCount}</span>
       </CardCount>
-      <BoardSideButton
-        onClick={() => deleteBoard(boardId)}
-        aria-label="보드 삭제"
-      >
-        <svg fill="none" viewBox="0 0 16 16" role="presentation">
-          <path
-            fill="currentcolor"
-            fill-rule="evenodd"
-            d="M0 8a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0m6.5 0a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0M13 8a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0"
-            clip-rule="evenodd"
-          ></path>
-        </svg>
-      </BoardSideButton>
+      <BoardActionArea>
+        <BoardActionButton
+          onClick={() => setIsActionMenuShow((prev) => !prev)}
+          aria-label="보드 액션"
+        >
+          <svg fill="none" viewBox="0 0 16 16" role="presentation">
+            <path
+              fill="currentcolor"
+              fillRule="evenodd"
+              d="M0 8a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0m6.5 0a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0M13 8a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0"
+              clipRule="evenodd"
+            ></path>
+          </svg>
+        </BoardActionButton>
+      </BoardActionArea>
     </BoardHandle>
   );
 };
