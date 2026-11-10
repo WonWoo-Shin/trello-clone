@@ -163,8 +163,6 @@ export const CardCount = styled.div`
   line-height: 20px;
 `;
 
-export const BoardActionMenuSection = styled.section``;
-
 export const BoardActionArea = styled.div`
   position: relative;
 `;
@@ -191,11 +189,50 @@ export const BoardActionButton = styled.button`
   }
 `;
 
+export const BoardActionMenuSection = styled.section`
+  position: fixed;
+  inset: 0;
+`;
+
 export const BoardActionMenuContainer = styled.div`
   width: 304px;
   height: 300px;
   background-color: #ffffff;
   border-radius: 8px;
+`;
+
+export const BoardActionMenuHeader = styled.header`
+  display: grid;
+  grid-template-columns: 36px 1fr 36px;
+  align-items: center;
+  padding: 4px 8px;
+`;
+
+export const BoardActionMenuTitle = styled.h2`
+  grid-area: 1 / 2;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #505258;
+`;
+
+export const BoardActionMenuCloseButton = styled.button`
+  grid-area: 1 / 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  svg {
+    width: 16px;
+    height: 16px;
+  }
 `;
 
 export const ButtonTag = styled.div`
