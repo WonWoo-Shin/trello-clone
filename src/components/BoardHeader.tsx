@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useBoardStore } from "../store/useBoardStore";
 import {
@@ -49,6 +49,19 @@ export const BoardHeader = ({
   };
 
   const [isActionMenuShow, setIsActionMenuShow] = useState(false);
+  const [actionMenuPosition, setActionMenuPosition] = useState({
+    top: 0,
+    left: 0,
+  });
+
+  const actionMenuButtonRef = useRef<HTMLButtonElement>(null);
+  const openBoardActionMenu = () => {
+    if (!isActionMenuShow && actionMenuButtonRef.current) {
+      const rect = actionMenuButtonRef.current.getBoundingClientRect();
+      setActionMenuPosition({ top: rect.bottom + 8, left: rect.left });
+    }
+    setIsActionMenuShow((prev) => !prev);
+  };
 
   return (
     <BoardHandle ref={boardHandle}>
@@ -78,7 +91,8 @@ export const BoardHeader = ({
         <span>{cardCount}</span>
       </CardCount>
       <BoardActionButton
-        onClick={() => setIsActionMenuShow((prev) => !prev)}
+        ref={actionMenuButtonRef}
+        onClick={openBoardActionMenu}
         aria-label="보드 액션"
       >
         <svg fill="none" viewBox="0 0 16 16" role="presentation">
@@ -91,7 +105,11 @@ export const BoardHeader = ({
         </svg>
       </BoardActionButton>
       {isActionMenuShow && (
-        <BoardActionMenu setIsActionMenuShow={setIsActionMenuShow} />
+        <BoardActionMenu
+          setIsActionMenuShow={setIsActionMenuShow}
+          actionMenuPosition={actionMenuPosition}
+          actionMenuButtonRef={actionMenuButtonRef}
+        />
       )}
     </BoardHandle>
   );

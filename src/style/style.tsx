@@ -191,7 +191,7 @@ export const BoardActionButton = styled.button`
 
 export const BoardActionMenuSection = styled.section`
   position: fixed;
-  inset: 0;
+  /* inset: 164px auto auto 244px; */
 `;
 
 export const BoardActionMenuContainer = styled.div`
@@ -199,6 +199,9 @@ export const BoardActionMenuContainer = styled.div`
   height: 300px;
   background-color: #ffffff;
   border-radius: 8px;
+  box-shadow:
+    0px 8px 12px #1e1f2126,
+    0px 0px 1px #1e1f214f;
 `;
 
 export const BoardActionMenuHeader = styled.header`
@@ -232,6 +235,10 @@ export const BoardActionMenuCloseButton = styled.button`
   svg {
     width: 16px;
     height: 16px;
+  }
+  &:hover {
+    background-color: rgba(11, 18, 14, 0.14);
+    border-radius: 8px;
   }
 `;
 

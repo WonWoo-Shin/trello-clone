@@ -6,22 +6,60 @@ import {
   BoardActionMenuSection,
   BoardActionMenuTitle,
 } from "../style/style";
+import { useEffect, useRef } from "react";
 
 interface IProps {
   setIsActionMenuShow: React.Dispatch<React.SetStateAction<boolean>>;
+  actionMenuPosition: {
+    top: number;
+    left: number;
+  };
+  actionMenuButtonRef: React.RefObject<HTMLButtonElement>;
 }
 
-export const BoardActionMenu = ({ setIsActionMenuShow }: IProps) => {
+export const BoardActionMenu = ({
+  setIsActionMenuShow,
+  actionMenuPosition,
+  actionMenuButtonRef,
+}: IProps) => {
   const rootPortal = document.getElementById("root-portal");
   if (!rootPortal) return null;
 
+  const actionMenuContainerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const clickOutside = (event: MouseEvent) => {
+      const target = event.target as Node;
+      const isClickMenu = actionMenuContainerRef.current?.contains(target);
+      const isClickButton = actionMenuButtonRef.current?.contains(target);
+
+      if (!isClickMenu && !isClickButton) {
+        setIsActionMenuShow(false);
+      }
+    };
+
+    const dragStart = () => setIsActionMenuShow(false);
+
+    document.addEventListener("mouseup", clickOutside);
+    document.addEventListener("dragstart", dragStart);
+
+    return () => {
+      document.removeEventListener("mouseup", clickOutside);
+      document.removeEventListener("dragstart", dragStart);
+    };
+  }, [setIsActionMenuShow, actionMenuContainerRef, actionMenuButtonRef]);
+
   return createPortal(
-    <BoardActionMenuSection>
-      <BoardActionMenuContainer>
+    <BoardActionMenuSection
+      style={{
+        inset: `${actionMenuPosition.top}px auto auto ${actionMenuPosition.left}px`,
+      }}
+    >
+      <BoardActionMenuContainer ref={actionMenuContainerRef}>
         <BoardActionMenuHeader>
           <BoardActionMenuTitle>List actions</BoardActionMenuTitle>
           <BoardActionMenuCloseButton
             type="button"
+            aria-label="메뉴 닫기"
             onClick={() => setIsActionMenuShow(false)}
           >
             <svg
