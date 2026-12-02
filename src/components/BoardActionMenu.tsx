@@ -6,7 +6,7 @@ import {
   BoardActionMenuSection,
   BoardActionMenuTitle,
 } from "../style/style";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface IProps {
   setIsActionMenuShow: React.Dispatch<React.SetStateAction<boolean>>;
@@ -48,10 +48,32 @@ export const BoardActionMenu = ({
     };
   }, [setIsActionMenuShow, actionMenuContainerRef, actionMenuButtonRef]);
 
+  const [menuLocation, setMenuLocation] = useState(actionMenuPosition.left);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const screenWidth = window.innerWidth;
+      const menuWidth = actionMenuContainerRef.current?.offsetWidth ?? 0;
+      const screenMargin = 5;
+      setMenuLocation(
+        Math.min(
+          actionMenuPosition.left,
+          screenWidth - menuWidth - screenMargin,
+        ),
+      );
+    };
+
+    handleResize();
+
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, [actionMenuPosition.left]);
+
   return createPortal(
     <BoardActionMenuSection
       style={{
-        inset: `${actionMenuPosition.top}px auto auto ${actionMenuPosition.left}px`,
+        inset: `${actionMenuPosition.top}px auto auto ${menuLocation}px`,
       }}
     >
       <BoardActionMenuContainer ref={actionMenuContainerRef}>
