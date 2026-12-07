@@ -48,19 +48,40 @@ export const BoardActionMenu = ({
     };
   }, [setIsActionMenuShow, actionMenuContainerRef, actionMenuButtonRef]);
 
-  const [menuLocation, setMenuLocation] = useState(actionMenuPosition.left);
+  const [menuLocation, setMenuLocation] = useState({
+    top: actionMenuPosition.top,
+    left: actionMenuPosition.left,
+  });
 
   useEffect(() => {
     const handleResize = () => {
       const screenWidth = window.innerWidth;
+      const screenHeight = window.innerHeight;
+
       const menuWidth = actionMenuContainerRef.current?.offsetWidth ?? 0;
+      const menuHeight = actionMenuContainerRef.current?.offsetHeight ?? 0;
+
       const screenMargin = 5;
-      setMenuLocation(
-        Math.min(
-          actionMenuPosition.left,
-          screenWidth - menuWidth - screenMargin,
+      const topMargin = 52;
+      const leftMargin = 304;
+
+      setMenuLocation({
+        top: Math.max(
+          topMargin,
+          Math.min(
+            actionMenuPosition.top,
+            screenHeight - menuHeight - screenMargin,
+          ),
         ),
-      );
+        left: Math.max(
+          screenMargin,
+          actionMenuPosition.left - leftMargin,
+          Math.min(
+            actionMenuPosition.left,
+            screenWidth - menuWidth - screenMargin,
+          ),
+        ),
+      });
     };
 
     handleResize();
@@ -68,12 +89,12 @@ export const BoardActionMenu = ({
     window.addEventListener("resize", handleResize);
 
     return () => window.removeEventListener("resize", handleResize);
-  }, [actionMenuPosition.left]);
+  }, [actionMenuPosition.top, actionMenuPosition.left]);
 
   return createPortal(
     <BoardActionMenuSection
       style={{
-        inset: `${actionMenuPosition.top}px auto auto ${menuLocation}px`,
+        inset: `${menuLocation.top}px auto auto ${menuLocation.left}px`,
       }}
     >
       <BoardActionMenuContainer ref={actionMenuContainerRef}>
