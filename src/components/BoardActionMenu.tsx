@@ -1,5 +1,7 @@
 import { createPortal } from "react-dom";
 import {
+  ActionItemStyle,
+  ActionItems,
   BoardActionMenuCloseButton,
   BoardActionMenuContainer,
   BoardActionMenuHeader,
@@ -7,6 +9,7 @@ import {
   BoardActionMenuTitle,
 } from "../style/style";
 import { useEffect, useRef, useState } from "react";
+import { ActionItem } from "./ActionItem";
 
 interface IProps {
   setIsActionMenuShow: React.Dispatch<React.SetStateAction<boolean>>;
@@ -121,6 +124,20 @@ export const BoardActionMenu = ({
             </svg>
           </BoardActionMenuCloseButton>
         </BoardActionMenuHeader>
+        <ActionItems>
+          <ActionItem
+            onClick={() => {
+              console.log("add card");
+            }}
+            label="Add Card"
+          />
+          <ActionItem
+            onClick={() => {
+              console.log("archive list");
+            }}
+            label="Archive this list"
+          />
+        </ActionItems>
       </BoardActionMenuContainer>
     </BoardActionMenuSection>,
     rootPortal,
